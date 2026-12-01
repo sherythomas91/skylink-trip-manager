@@ -1,0 +1,24 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: skylink-trip-manager-backend
+
+skylink:
+  security:
+    # Local-development defaults (non-secret). Override via environment in other environments.
+    issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/skylink}
+    jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8180/realms/skylink/protocol/openid-connect/certs}
+    expected-audience: ${KEYCLOAK_EXPECTED_AUDIENCE:skylink-api}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+logging:
+  level:
+    org.springframework.security: INFO

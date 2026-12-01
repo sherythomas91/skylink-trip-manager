@@ -1,0 +1,79 @@
+{
+  "realm": "skylink",
+  "enabled": true,
+  "displayName": "SkyLink",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "loginWithEmailAllowed": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      { "name": "passenger", "description": "SkyLink passenger" },
+      { "name": "ops-agent", "description": "SkyLink operations agent" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "skylink-web",
+      "name": "SkyLink Web",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:5173",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/*"
+      },
+      "defaultClientScopes": ["web-origins", "acr", "profile", "roles", "basic", "email"],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "skylink-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "skylink-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "passenger1",
+      "enabled": true,
+      "email": "passenger1@skylink.local",
+      "emailVerified": true,
+      "firstName": "Paula",
+      "lastName": "Passenger",
+      "credentials": [{ "type": "password", "value": "${PASSENGER1_PASSWORD}", "temporary": false }],
+      "realmRoles": ["passenger"]
+    },
+    {
+      "username": "opsagent1",
+      "enabled": true,
+      "email": "opsagent1@skylink.local",
+      "emailVerified": true,
+      "firstName": "Oscar",
+      "lastName": "Operations",
+      "credentials": [{ "type": "password", "value": "${OPSAGENT1_PASSWORD}", "temporary": false }],
+      "realmRoles": ["ops-agent"]
+    }
+  ]
+}

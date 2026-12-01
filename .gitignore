@@ -10,3 +10,9 @@ dist/
 .vscode/
 # Env
 .env
+.env.local
+.env.*.local
+test-results/
+playwright-report/
+*.log
+*.tsbuildinfo

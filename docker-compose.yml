@@ -1,0 +1,22 @@
+# Local development Keycloak. Not for production use (start-dev, H2 database).
+# Copy .env.example to .env first; the realm import substitutes the test-user
+# passwords from the environment, so no credentials are stored in the repo.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.7
+    command: ["start-dev", "--import-realm", "--http-port=8180"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?copy .env.example to .env}
+      KC_HEALTH_ENABLED: "true"
+      PASSENGER1_PASSWORD: ${PASSENGER1_PASSWORD:?copy .env.example to .env}
+      OPSAGENT1_PASSWORD: ${OPSAGENT1_PASSWORD:?copy .env.example to .env}
+    ports:
+      - "8180:8180"
+    volumes:
+      - ./keycloak/skylink-realm.json:/opt/keycloak/data/import/skylink-realm.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8180 && echo -e 'GET /realms/skylink/.well-known/openid-configuration HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
