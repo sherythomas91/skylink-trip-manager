@@ -1,0 +1,7 @@
+project:
+    name: skylinktrip-manager
+log:
+    level: info
+    format: text
+output:
+    format: text
